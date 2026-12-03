@@ -36,7 +36,6 @@ body {font-family: var(--font-main); line-height:1.6; background:var(--white); c
 }
 .logo-img {max-height:70px; width:auto; border-radius:4px;}
 
-/* Mobile navigation toggle */
 #nav-toggle {display:none;}
 .nav {display:flex; justify-content:center; gap:1.5rem;}
 .nav-link {
@@ -48,7 +47,6 @@ body {font-family: var(--font-main); line-height:1.6; background:var(--white); c
 }
 .nav-link.active {color:var(--orange);}
 
-/* Mobile menu (hidden by default) */
 @media (max-width: 768px) {
     .nav {display:none; position:absolute; top:100%; left:0; right:0; background:var(--black); padding:1rem; text-align:center;}
     .mobile-menu.show {display:block;}
@@ -205,7 +203,6 @@ body {font-family: var(--font-main); line-height:1.6; background:var(--white); c
 }
 .close:hover {color:var(--orange);}
 
-/* Cart items */
 .cart-item {
     display:flex;
     justify-content:space-between;
@@ -216,7 +213,6 @@ body {font-family: var(--font-main); line-height:1.6; background:var(--white); c
 }
 .cart-item:last-child {border-bottom:none;}
 .cart-item strong {font-weight:700;}
-.cart-item span {font-weight:600;}
 .remove-item {
     background:none;
     border:none;
@@ -234,7 +230,6 @@ body {font-family: var(--font-main); line-height:1.6; background:var(--white); c
     border-top:1px solid #eee;
 }
 
-/* Checkout summary */
 .order-summary-item {
     padding:0.6rem 0;
     border-bottom:1px solid #eee;
@@ -614,4 +609,615 @@ function directOrderWhatsApp(event) {
 }
 </script>
 </body>
-</html>tm
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulfx World – Premium Streetwear</title>
+<style>
+/* ==== Colour palette ==== */
+:root {
+    --black   : #0A0A0A;
+    --white   : #FFFFFF;
+    --blue    : #00BFFF;
+    --orange  : #FF7F50;
+    --gray-bg : #f5f5f5;
+    --font-main: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ==== Global ==== */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {font-family: var(--font-main); line-height:1.6; background:var(--white); color:var(--black);}
+
+/* ==== Layout ==== */
+.container {max-width:1200px; margin:auto; padding:1rem;}
+
+/* ==== Header & Navigation ==== */
+.site-header {
+    background:var(--black);
+    color:var(--white);
+    padding:1rem 1rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+.logo-img {max-height:70px; width:auto; border-radius:4px;}
+
+#nav-toggle {display:none;}
+.nav {display:flex; justify-content:center; gap:1.5rem;}
+.nav-link {
+    color:var(--white);
+    text-decoration:none;
+    margin:0 1rem;
+    font-weight:600;
+    font-size:0.95rem;
+}
+.nav-link.active {color:var(--orange);}
+
+@media (max-width: 768px) {
+    .nav {display:none; position:absolute; top:100%; left:0; right:0; background:var(--black); padding:1rem; text-align:center;}
+    .mobile-menu.show {display:block;}
+}
+
+/* ==== Hero / Home ==== */
+.hero {
+    background: var(--blue);
+    position: relative;
+    color: var(--white);
+    text-align: center;
+    padding: 7rem 1rem 5rem;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.35);
+    z-index:1;
+}
+.hero-content {
+    position: relative;
+    z-index:2;
+    max-width: 800px;
+    margin:auto;
+    text-align: center;
+}
+.hero h1 {font-size:3rem; margin-bottom:0.75rem; text-transform:uppercase; letter-spacing:2px;}
+.hero p {font-size:1.2rem; margin-bottom:2rem; opacity:0.95;}
+.cta-btn {
+    display:inline-block;
+    background:var(--orange);
+    color:var(--white);
+    padding:1rem 2rem;
+    border-radius:4px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:1rem;
+    transition:background .2s;
+}
+.cta-btn:hover {background:#e86e3c;}
+
+/* ==== Brand Story ==== */
+.brand-story {
+    background:var(--white);
+    padding:3rem 1rem;
+    text-align:center;
+}
+.brand-story h2 {font-size:2rem; margin-bottom:1rem;}
+.brand-story p {font-size:1rem; max-width:700px; margin:0 auto 1.5rem; line-height:1.8;}
+
+/* ==== Shop / Product Grid ==== */
+.shop-section {
+    background:var(--gray-bg);
+    padding:3rem 0;
+}
+.product-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:2rem;
+}
+.product-card {
+    background:var(--white);
+    border:1px solid #e0e0e0;
+    border-radius:8px;
+    overflow:hidden;
+    text-align:center;
+    padding:1.5rem;
+    transition:transform .2s, box-shadow .2s;
+    display:flex;
+    flex-direction:column;
+}
+.product-card:hover {transform:translateY(-6px); box-shadow:0 8px 20px rgba(0,0,0,.12);}
+.product-img {
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:6px;
+    margin-bottom:1rem;
+    background:#eee;
+}
+.product-name {font-size:1.25rem; margin:0.4rem 0;}
+.product-desc {font-size:0.9rem; color:#555; margin:0.5rem 0;}
+.availability {color:#c00; font-size:0.8rem; margin-top:0.5rem;}
+.price {font-weight:700; color:#000; font-size:1.1rem; margin:0.6rem 0;}
+
+/* ==== Selectors ==== */
+.selectors {
+    display:flex;
+    flex-direction:column;
+    gap:0.5rem;
+    margin-top:auto;
+    padding-top:1rem;
+    border-top:1px solid #e0e0e0;
+}
+.selectors label {
+    display:flex;
+    align-items:center;
+    gap:0.4rem;
+    font-size:0.85rem;
+}
+.size-select, .color-select, .qty-input {
+    padding:0.4rem;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:0.9rem;
+}
+
+/* ==== Buttons ==== */
+.add-to-cart-btn {
+    background:var(--orange);
+    color:#fff;
+    border:none;
+    padding:0.7rem 1rem;
+    border-radius:4px;
+    cursor:pointer;
+    width:100%;
+    font-weight:700;
+    font-size:0.95rem;
+    transition:background .2s;
+}
+.add-to-cart-btn:hover {background:#e86e3c;}
+
+/* ==================== MODALS ==================== */
+.modal {
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+.modal-content {
+    background:var(--white);
+    padding:2rem;
+    border-radius:10px;
+    max-width:450px;
+    width:92%;
+    position:relative;
+    max-height:85vh;
+    overflow-y:auto;
+}
+.close {
+    position:absolute;
+    top:0.8rem;
+    right:1rem;
+    font-size:1.8rem;
+    color:var(--black);
+    cursor:pointer;
+}
+.close:hover {color:var(--orange);}
+
+.cart-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0.75rem 0;
+    border-bottom:1px solid #eee;
+    font-size:0.9rem;
+}
+.cart-item:last-child {border-bottom:none;}
+.cart-item strong {font-weight:700;}
+.remove-item {
+    background:none;
+    border:none;
+    color:#c00;
+    cursor:pointer;
+    font-size:1.2rem;
+}
+.cart-total {
+    display:flex;
+    justify-content:space-between;
+    font-weight:700;
+    font-size:1.1rem;
+    margin:1rem 0;
+    padding-top:1rem;
+    border-top:1px solid #eee;
+}
+
+.order-summary-item {
+    padding:0.6rem 0;
+    border-bottom:1px solid #eee;
+    font-size:0.9rem;
+}
+.checkout-label {
+    display:block;
+    margin:0.8rem 0 0.3rem;
+    font-weight:600;
+    font-size:0.9rem;
+}
+#delivery-address {
+    width:100%;
+    padding:0.6rem;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:0.95rem;
+    margin-bottom:1rem;
+}
+.send-whatsapp-btn {
+    background:var(--orange);
+    color:#fff;
+    border:none;
+    padding:0.8rem 1.2rem;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:700;
+    width:100%;
+    margin-top:0.5rem;
+}
+.send-whatsapp-btn:hover {background:#e86e3c;}
+.close-checkout {
+    background:var(--black);
+    color:#fff;
+    border:none;
+    padding:0.6rem 1rem;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:0.7rem;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background:var(--black);
+    color:var(--white);
+    text-align:center;
+    padding:2rem 0;
+    font-size:0.9rem;
+    margin-top:3rem;
+}
+
+/* ==================== FLOATING WHATSAPP BUTTON ==================== */
+#whatsapp-float {
+    position:fixed;
+    bottom:24px;
+    right:24px;
+    background:var(--orange);
+    color:#fff;
+    border:none;
+    border-radius:50%;
+    width:58px;
+    height:58px;
+    font-size:1.7rem;
+    cursor:pointer;
+    box-shadow:0 4px 16px rgba(0,0,0,0.25);
+    z-index:1500;
+    transition:transform .2s;
+}
+#whatsapp-float:hover {transform:scale(1.05);}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .nav {display:none;}
+    .mobile-menu {
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        background:var(--black);
+        padding:1rem;
+        text-align:center;
+    }
+    .mobile-menu.show {display:block;}
+    .hero h1 {font-size:2.2rem;}
+    .product-img {height:180px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+  <div class="container">
+    <div class="logo">
+        <img src="images/character1.jpg" alt="Paulfx World Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/200x80?text=Paulfx+World';">
+    </div>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+    <label for="nav-toggle" class="nav-toggle" title="Toggle navigation">☰</label>
+
+    <nav class="nav" id="nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO / HOME ==================== -->
+<section id="home" class="hero">
+    <div class="hero-content container">
+        <h1>Paulfx World</h1>
+        <p>Premium streetwear inspired by bold characters. Built for the urban explorer.</p>
+        <a href="#shop" class="cta-btn">Shop the Drop</a>
+    </div>
+</section>
+
+<!-- ==================== BRAND STORY ==================== -->
+<section class="brand-story container">
+    <h2>Our Story</h2>
+    <p>Paulfx World is a Kenyan streetwear brand that blends bold character art with premium apparel. We design every piece to stand out, then produce on demand — so you only pay when you order, and we never hold unwanted inventory.</p>
+    <div style="display:flex; justify-content:center; gap:1rem; margin-top:1rem;">
+        <img src="images/character2.jpg" alt="Paulfx Character 2" style="width:120px; height:120px; object-fit:cover; border-radius:8px; border:2px solid var(--blue);">
+        <img src="images/character1.jpg" alt="Paulfx Character 1" style="width:120px; height:120px; object-fit:cover; border-radius:8px; border:2px solid var(--orange);">
+    </div>
+</section>
+
+<!-- ==================== SHOP ==================== -->
+<section id="shop" class="shop-section container">
+    <h2 style="text-align:center; margin-bottom:2rem;">Our First Drop</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <img src="images/character1.jpg" alt="Paulfx Planet Tee" class="product-img" onerror="this.src='https://via.placeholder.com/300x180?text=T-Shirt';">
+            <h3 class="product-name">Paulfx Planet Tee</h3>
+            <p class="product-desc">100% cotton, relaxed fit. Character artwork front print.</p>
+            <p class="price">KES 2,200</p>
+            <div class="availability">Subject to supplier availability</div>
+            <div class="selectors">
+                <label>Size:
+                    <select class="size-select">
+                        <option value="S">S</option>
+                        <option value="M" selected>M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </label>
+                <label>Color:
+                    <select class="color-select">
+                        <option value="black">Black</option>
+                        <option value="white" selected>White</option>
+                        <option value="blue">Blue</option>
+                        <option value="orange">Orange</option>
+                    </select>
+                </label>
+                <label>Qty:
+                    <input type="number" min="1" class="qty-input" value="1" max="10">
+                </label>
+                <button class="add-to-cart-btn" onclick="addToCart(event)">Add to Cart</button>
+                <button class="add-to-cart-btn" style="background:var(--blue); margin-top:0.4rem;" onclick="directOrderWhatsApp(event)">Order Now on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <img src="images/character2.jpg" alt="Paulfx Street Hoodie" class="product-img" onerror="this.src='https://via.placeholder.com/300x180?text=Hoodie';">
+            <h3 class="product-name">Paulfx Street Hoodie</h3>
+            <p class="product-desc">Soft cotton hoodie with character graphic.</p>
+            <p class="price">KES 3,800</p>
+            <div class="availability">Subject to supplier availability</div>
+            <div class="selectors">
+                <label>Size:
+                    <select class="size-select">
+                        <option value="S">S</option>
+                        <option value="M" selected>M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </label>
+                <label>Color:
+                    <select class="color-select">
+                        <option value="black">Black</option>
+                        <option value="white" selected>White</option>
+                        <option value="blue">Blue</option>
+                        <option value="orange">Orange</option>
+                    </select>
+                </label>
+                <label>Qty:
+                    <input type="number" min="1" class="qty-input" value="1" max="10">
+                </label>
+                <button class="add-to-cart-btn" onclick="addToCart(event)">Add to Cart</button>
+                <button class="add-to-cart-btn" style="background:var(--blue); margin-top:0.4rem;" onclick="directOrderWhatsApp(event)">Order Now on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <img src="images/character1.jpg" alt="Paulfx Tote Bag" class="product-img" onerror="this.src='https://via.placeholder.com/300x180?text=Tote+Bag';">
+            <h3 class="product-name">Paulfx Tote Bag</h3>
+            <p class="product-desc">Canvas tote with Paulfx World branding.</p>
+            <p class="price">KES 1,500</p>
+            <div class="availability">Subject to supplier availability</div>
+            <div class="selectors">
+                <label>Size: One size</label>
+                <label>Color:
+                    <select class="color-select">
+                        <option value="black" selected>Black</option>
+                        <option value="white">White</option>
+                        <option value="blue">Blue</option>
+                        <option value="orange">Orange</option>
+                    </select>
+                </label>
+                <label>Qty:
+                    <input type="number" min="1" class="qty-input" value="1" max="10">
+                </label>
+                <button class="add-to-cart-btn" onclick="addToCart(event)">Add to Cart</button>
+                <button class="add-to-cart-btn" style="background:var(--blue); margin-top:0.4rem;" onclick="directOrderWhatsApp(event)">Order Now on WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <img src="images/character2.jpg" alt="Paulfx Phone Case" class="product-img" onerror="this.src='https://via.placeholder.com/300x180?text=Phone+Case';">
+            <h3 class="product-name">Paulfx Phone Case</h3>
+            <p class="product-desc">Slim shock-absorbing phone case.</p>
+            <p class="price">KES 1,200</p>
+            <div class="availability">Subject to supplier availability</div>
+            <div class="selectors">
+                <label>Size: One size</label>
+                <label>Color:
+                    <select class="color-select">
+                        <option value="black" selected>Black</option>
+                        <option value="white">White</option>
+                        <option value="blue">Blue</option>
+                        <option value="orange">Orange</option>
+                    </select>
+                </label>
+                <label>Qty:
+                    <input type="number" min="1" class="qty-input" value="1" max="10">
+                </label>
+                <button class="add-to-cart-btn" onclick="addToCart(event)">Add to Cart</button>
+                <button class="add-to-cart-btn" style="background:var(--blue); margin-top:0.4rem;" onclick="directOrderWhatsApp(event)">Order Now on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CART MODAL ==================== -->
+<div id="cart-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('cart-modal')">&times;</span>
+    <h3 style="margin-bottom:1rem;">Your Cart</h3>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-total">Total: <span id="cart-total">KES 0</span></div>
+    <button class="send-whatsapp-btn" onclick="showCheckout()">Checkout</button>
+    <button class="close-checkout" onclick="closeModal('cart-modal')">Close</button>
+  </div>
+</div>
+
+<!-- ==================== CHECKOUT MODAL ==================== -->
+<div id="checkout-modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('checkout-modal')">&times;</span>
+    <h3 style="margin-bottom:1rem;">Order Summary</h3>
+    <div id="order-summary"></div>
+    <label class="checkout-label" for="delivery-address">Delivery address:</label>
+    <input type="text" id="delivery-address" placeholder="Enter your delivery address in Kenya">
+    <button class="send-whatsapp-btn" onclick="sendToWhatsApp()">Send to WhatsApp</button>
+    <button class="close-checkout" onclick="closeModal('checkout-modal')">Close</button>
+  </div>
+</div>
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section id="contact" class="brand-story container">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to place an order? Reach us directly on WhatsApp:</p>
+    <div style="display:flex; justify-content:center; gap:1.5rem; margin-top:1rem; flex-wrap:wrap;">
+        <a href="https://wa.me/254797642143" class="cta-btn" style="background:var(--blue); color:var(--white); text-decoration:none; padding:1rem 2rem; border-radius:4px; font-weight:700; display:flex; align-items:center; gap:0.5rem;">📞 WhatsApp Us</a>
+        <p style="margin:0; font-size:0.9rem; color:#555;">Phone: 0797 642143</p>
+    </div>
+    <p style="margin-top:1.5rem; font-size:0.9rem; color:#666;">Based in Nairobi, Kenya • Deliveries across Kenya</p>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Paulfx World. All rights reserved. | Designed in Kenya</p>
+    </div>
+</footer>
+
+<button id="whatsapp-float" onclick="openWhatsApp()">📞</button>
+
+<script>
+let cart = [];
+
+document.getElementById('nav-toggle').addEventListener('change', function(e) {
+    document.getElementById('nav').classList.toggle('show', e.target.checked);
+});
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function addToCart(event) {
+    event.preventDefault();
+    const productCard = event.target.closest('.product-card');
+    const name = productCard.querySelector('.product-name').innerText;
+    const priceText = productCard.querySelector('.price').innerText;
+    const price = parseInt(priceText.replace('KES','').replace(',','').trim());
+    const size = productCard.querySelector('.size-select') ? productCard.querySelector('.size-select').value : 'One size';
+    const color = productCard.querySelector('.color-select') ? productCard.querySelector('.color-select').value : '';
+    const qty = parseInt(productCard.querySelector('.qty-input').value) || 1;
+
+    cart.push({ name, size, color, qty, price });
+    renderCart();
+    showCart();
+}
+
+function renderCart() {
+    const container = document.getElementById('cart-items');
+    const totalEl = document.getElementById('cart-total');
+    const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    totalEl.textContent = `KES ${total.toLocaleString()}`;
+    container.innerHTML = cart.length === 0 ? '<p>Your cart is empty.</p>' : '';
+    
+    cart.forEach((item, idx) => {
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.innerHTML = `
+            <div style="flex:1;"><strong>${item.name}</strong><br><small>${item.size} - ${item.color} - Qty: ${item.qty}</small></div>
+            <div style="text-align:right;"><span>KES ${(item.price * item.qty).toLocaleString()}</span><br><button class="remove-item" onclick="removeFromCart(${idx})">✖</button></div>
+        `;
+        container.appendChild(itemEl);
+    });
+}
+
+function removeFromCart(index) { cart.splice(index, 1); renderCart(); }
+function showCart() { openModal('cart-modal'); }
+
+function showCheckout() {
+    if (cart.length === 0) return alert('Your cart is empty.');
+    const summaryEl = document.getElementById('order-summary');
+    let summary = '';
+    cart.forEach(item => {
+        summary += `<div class="order-summary-item"><strong>${item.name}</strong> (${item.size}, ${item.color}) × ${item.qty}<br>KES ${(item.price * item.qty).toLocaleString()}</div>`;
+    });
+    summary += `<div class="order-summary-item" style="font-weight:700;">Total: ${document.getElementById('cart-total').textContent}</div>`;
+    summaryEl.innerHTML = summary;
+    closeModal('cart-modal');
+    openModal('checkout-modal');
+}
+
+function sendToWhatsApp() {
+    const address = document.getElementById('delivery-address').value.trim();
+    if (!address) return alert('Please enter a delivery address.');
+    let msg = `Hello Paulfx World! I'd like to place an order:\n\n`;
+    cart.forEach(i => msg += `- ${i.name} (${i.size}, ${i.color}) x${i.qty} - KES ${(i.price * i.qty).toLocaleString()}\n`);
+    msg += `\nDelivery Address: ${address}\nTotal: ${document.getElementById('cart-total').textContent}\n\nPlease confirm availability.`;
+    window.open(`https://wa.me/254797642143?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function openWhatsApp() { window.open(`https://wa.me/254797642143`, '_blank'); }
+
+function directOrderWhatsApp(event) {
+    const card = event.target.closest('.product-card');
+    const name = card.querySelector('.product-name').innerText;
+    const size = card.querySelector('.size-select') ? card.querySelector('.size-select').value : 'One size';
+    const color = card.querySelector('.color-select') ? card.querySelector('.color-select').value : '';
+    const qty = card.querySelector('.qty-input').value;
+    const msg = `Hello Paulfx World! I'd like to order:\n\n- ${name}\n- Size: ${size}\n- Color: ${color}\n- Qty: ${qty}\n\nPlease confirm availability.`;
+    window.open(`https://wa.me/254797642143?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
